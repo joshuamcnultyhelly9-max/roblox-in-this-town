@@ -48,6 +48,10 @@ Rules from the other files bend for a feeling on purpose (a long still shot in a
 - Impossible things (a vanish, a laser, an explosion): flicker-free effects from `animation_and_effects.md` 3, neon cubes, Highlights [tested].
 - Props as code from simple parts: a laser gun from five blocks, bread from two; no upload, no Toolbox scripts [tested].
 - Faces: one exaggerated face on the punchline gets the laugh; the dose keeps it funny (`characters_and_faces.md` 5).
+- **Camera accents land on poses:** a push-in, a cut or a shake lands on the key pose or the impact frame, never between two poses.
+  For a ride (car, cart, a carried shot) attach the camera to the moving part: its CFrame times a fixed offset, every frame.
+- **The system on every character:** when the story's rule is a number or a rank, show each person's value in the world (a number over
+  the head like a game name tag, a costume per class) and change it on the beat that changes it (`viral_patterns.md` 8) [hits].
 
 ## 6. Check before rendering
 - With the sound off, can a viewer tell in every shot what happens?

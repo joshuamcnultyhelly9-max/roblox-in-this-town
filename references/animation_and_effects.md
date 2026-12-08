@@ -24,6 +24,19 @@
 - Pose to pose: 1-3 key poses per sentence; anticipation 4-8 frames, the move, 10-20 % overshoot, settle 6-12 frames, then a moving hold
   (tiny drift, never a dead freeze). Useful poses: arms up, shock (arms out, lean back), point, shrug, hand to mouth, facepalm, head down, look up.
 - Reactions start 6-8 frames after the event; the head snaps first, the body follows 3-6 frames later.
+- **Follow-through on every part except the root:** when a move stops, arms and head settle 2-4 frames after the torso.
+- **Secondary action:** a small second action that supports the main one (a hand to the chin while thinking, fingers tapping while
+  waiting, the free hand still pressing while the other points). One per pose, smaller than the key pose.
+- **Speech gestures:** on stressed words (from the word times) give the speaker a small accent: a nod, a hand flick, a lean, head first.
+  Smaller than key poses, never on every word. The format started as a lip-dub where the character speaks the line, so a talking character
+  should act with the body, not only the mouth. A rhythmic action in sync with a repeated line (a dribble on every "huss") works as a running gag.
+- **Hand-made key poses (optional, untested):** poses keyed by eye look better than code offsets. Let the user (or you) pose once in the
+  Animation Editor or Moon Animator and save each pose as a `KeyframeSequence` in the place (no upload). The renderer reads each
+  `Pose.CFrame` and applies it as the C0 offset, or registers the sequence locally with `KeyframeSequenceProvider:RegisterKeyframeSequence`
+  and samples it with the same `TimePosition` + `StepAnimations` loop. Check that local registration works in Edit mode first.
+  Moon Animator exports only character (Motor6D) tracks; position, scale and property tracks do not survive, which is fine for poses.
+- **More motion:** emotes made by Roblox itself are safe to use (keep a checked list of ids for R6 and R15). Animation packs from the
+  Toolbox or paid stores are other creators' work: ask the user first.
 - Silhouette: blocky arms in front of the torso vanish; lift them away from the body or show the pose in three-quarter view.
 - Comedy in the wide shot, feelings in the close shot; hold at least 1 s after a punchline.
 - Extras: random phase, smaller motion than the hero, never in sync ("twins"), calm during the hero's key moment.
@@ -59,3 +72,17 @@ and give the comedy a rhythm. One sticker at a time, short (0.5-2 s), never over
   transparency, which is fine: the no-transparency rule is about body parts).
 - Text on a surface (a screen, a sign that types word by word): `TextScaled` stops growing at 100 px, so with a high `PixelsPerStud` long
   words get cut off. Choose `PixelsPerStud` so the longest word fits at 100 px (e.g. ~48 instead of 140), and check the longest word in a still.
+
+## 5. Other ways to get motion (what creators use)
+- **Live playback + screen recording** (Moon Animator 2 or the Animation Editor, recorded with OBS, voice and captions in an editor) is
+  the common creator route. It stutters when Studio drops frames; some creators slow playback down while recording and speed the video up
+  afterwards. The frame-by-frame renderer of this skill avoids the problem: keep it.
+- **Motion capture** (optional, for long natural actions; keep hand poses for comedy): every route targets **R15**, so it needs an R15 cast
+  (`characters_and_faces.md` 1) or an R6 conversion.
+  - Roblox Animation Capture (from a webcam or video): R15 only, short clips (under ~15 s), one person, a stable camera.
+  - DeepMotion: export for "Roblox R15", use its physics filter, take the FBX without a T-pose.
+  - Rokoko or other mocap through Blender, then Roblox's Blender plugin. Mixamo retargeting often breaks (bone count, FBX version).
+- **Blender** (set built in Studio, animated and rendered in Blender, sometimes with a toon shader and stepped motion): smoother look,
+  much more work. The "In this town" format's originator renders in Blender; this skill stays in Studio.
+- **Bring your own animation:** if the user already animated a shot in Moon or the Animation Editor, load its `KeyframeSequence` and step
+  it with the renderer like any other animation.

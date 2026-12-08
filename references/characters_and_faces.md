@@ -8,11 +8,22 @@ Every user gets their own cast. Build it with them; never reuse another channel'
   Dress it by code like the avatar editor: a `HumanoidDescription` (skin colours, classic `Shirt`/`Pants` ids, accessory id strings for
   `HairAccessory`, `HatAccessory`, `FaceAccessory`, `NeckAccessory`, `BackAccessory`, ...), then
   `Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)`. Remove the generated `Animate` script; keep the `Animator`.
+- **Check the head after building (dynamic heads).** Since Roblox's 2026 face migration, classic Face and Head ids applied through a
+  `HumanoidDescription` turn into dynamic (3D) heads that blink and look around by themselves, and their baked face can show through the
+  transparent face card. Do not set `Face`/`Head` ids in the description. After `CreateHumanoidModelFromDescription`:
+  on R6, if the `Head` has a `SpecialMesh` with a `MeshId` or the head has `FaceControls`, set `SpecialMesh.MeshType = Head`, clear
+  `MeshId`/`TextureId`, and destroy `FaceControls` and every `Decal`; on R15 set `StaticFacialAnimation = true` and `MoodAnimation = 0` on
+  the description before building, or hide the MeshPart head and weld a Head-type part in its place. Then render one close-up at full size:
+  only the drawn face may be visible. (Reported by Roblox and module authors; not yet tested in this workflow: test it once.)
 - Find items with the public catalog search (`catalog.roblox.com/v1/search/items/details?Category=...&Keyword=...`) and a thumbnail sheet.
   Pick by looking: check every shirt thumbnail for text and wrong cuts.
 - **R6 silently drops** layered clothing, "3.0" items and many newer hair items (rigid accessories work). After building, count the accessories against what you asked
   for; replace missing ones with rigid items or classic shirts. Search with a short delay between requests (the API rate-limits with HTTP 429).
 - Wrong hair or hat colour: dye it in code (clear the mesh texture, set the part colour).
+- A classic shirt that looks soft or stretched on the cast sheet: swap it for another; do not fight Roblox's texture compression.
+- **R15 for layered clothing** (possible): R6 cannot wear layered clothing, so a user who wants it needs R15. That needs an R15 rest-pose
+  table and R15 animation ids; avoid scaled and Rthro bodies (they clip and make previews slow); expect slow previews with several
+  layered-clothing or dynamic-head rigs. It is also the body every motion-capture route targets (`animation_and_effects.md` 5).
 - Prefer items made by Roblox itself where they fit (famous and safe in videos); other creators keep the rights to their items.
 - Do not load other players' avatars, and do not use Toolbox characters (hidden scripts, someone else's look).
 
@@ -40,6 +51,10 @@ Roblox moved its classic faces to 3D heads in March 2026; classic face ids are n
 - 1024 x 1024 PNG, transparent, features inside the middle ~70 % (the head shows about that), eyes at ~40-45 % height, mouth at ~62-68 %.
 - Tested default: simple and readable - solid dot or oval eyes with a tiny highlight, strong brows, simple mouth lines; expression from brows and mouth.
   Other styles (exaggerated meme faces, anime eyes, a classic smiley look) follow the same technical rules below.
+- **Layered faces (recommended):** draw each expression as an `eyes_brows` layer plus a `mouth` layer, shown as two ImageLabels in the same
+  SurfaceGui. Then any expression can talk (whole-face images let only the talking faces talk and reset the brows on every mouth swap), and a
+  blink is just an eyes-closed layer. This is how the more serious Roblox animators split faces. Keep a few whole-face images for meme punches.
+  Untested here: build it on the hero first.
 - About 25-30 expressions: neutral, talk_a/b/c (only the mouth changes, for lip sync), blink, smile, grin, laugh, happy, smug, side_eye, bored,
   worried, sad, cry, angry, furious, shocked, scared, surprised, suspicious, determined, nervous, sleepy, evil, confused, embarrassed, love,
   dead. A male and a female variant (small lashes, finer brows). Optional: a few exaggerated meme faces for rare punches.
@@ -52,7 +67,7 @@ Roblox moved its classic faces to 3D heads in March 2026; classic face ids are n
 
 ## 4. Showing faces sharp in Studio
 - Face decals render coarsely in close-ups. Show the face as an image on a **SurfaceGui** (`PixelsPerStud` ~400) on an invisible thin part
-  0.62 studs in front of the head, joined with a classic `Weld` (a `WeldConstraint` showed up as a glowing green square in Studio captures in the author's setup).
+  0.62 studs in front of the head (better: derive the offset from the head's `FaceFrontAttachment`, so other head shapes work), joined with a classic `Weld` (a `WeldConstraint` showed up as a glowing green square in Studio captures in the author's setup).
   Hide the original decal.
 - No upload needed for videos: copy the PNGs into Studio's own content folder (`<Roblox Studio install>/content/textures/<folder>/`) and use
   `rbxasset://textures/<folder>/<name>.png`. Studio updates install into a new folder: copy again after each update. (Uploading images to
@@ -60,6 +75,21 @@ Roblox moved its classic faces to 3D heads in March 2026; classic face ids are n
 - Preload all face textures before rendering and render one warm-up frame: a swapped texture can appear one capture late.
 
 ## 5. Face dosing
-- A calm talking face most of the time; blinks; mouth shapes switch every ~0.12 s on spoken lines.
+- A calm talking face most of the time.
+- **Blinks:** random every 2-4 s on held faces, 2-3 frames closed, never on a beat word.
+- **Lip sync from the voice**, not on a timer: with layered faces, use mouth shapes A-F plus X (rest), the set of the free tool Rhubarb
+  Lip Sync, keyed from the audio file if Rhubarb runs locally. Otherwise use the word times: open on the word start, change shape every
+  ~0.12 s inside the word, close just before the word end, rest between words. Roblox animators do the same by hand (a face swap per
+  syllable), and the free Studio plugin Apex Animator keys mouth images from a WAV or a typed line. Untested in this pipeline.
 - Shock at most about twice per video; "traumatized" stays comic. Big expressions only at turning points.
 - Faces switch on the beat word; characters near an event react 6-8 frames after it, head first, then body.
+
+## 6. Optional: a 3D face style (untested)
+R15 dynamic heads can act through `FaceControls` (FACS values such as `JawDrop`, `LeftEyeClosed`, `LeftBrowRaiser`). Store a preset of values
+per expression and set them every frame like a pose. Face animations cannot be imported, and no story channel was found using this: it is
+off the default path; build a sample and let the user judge it.
+
+## 7. If the user animates faces by hand
+Some users want to key faces themselves. Useful tools: Moon Animator 2 (paid; face swaps on its timeline), Apex Animator (free; lip sync from
+text or WAV, eye/brow/mouth layers on classic heads), Blender with Roblox's Blender plugin. Face packs made by other creators stay out of the
+user's videos unless their licence clearly allows it (principle 7).

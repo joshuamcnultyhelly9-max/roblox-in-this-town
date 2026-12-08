@@ -9,7 +9,13 @@ Look here first when something looks wrong. Each entry: what you see -> why -> w
 | Edges crawl / shimmer between frames | depth of field switches anti-aliasing off; Studio "Automatic" quality lowers detail | no depth of field; capture at Studio edit quality level 21 |
 | Faces blocky, eyes like little steps | face decals render coarsely | show faces as an image on a card in front of the head (`characters_and_faces.md`) |
 | A glowing green square on every nose | a WeldConstraint is drawn by Studio | join the face card with a classic Weld |
-| The whole picture slightly soft | the 9:16 crop of the viewport is only ~534 px wide and is scaled to 1080 | expected while testing; a bigger screen or a 4K device simulator for the final helps |
+| The whole picture slightly soft | the 9:16 crop of the viewport is only ~534 px wide and is scaled to 1080 | expected while testing; for the final a portrait custom device in the Device Simulator (`pipeline.md` 2) |
+| Frames 1.25x bigger than the custom device, or cut off | Windows display scaling at 125 % | set scaling to 100 % while rendering |
+| Studio stuck in full screen after picking a device | a simulated device took over the window | remove the device through the device picker |
+| Distant meshes coarse in wide shots | mesh detail drops with distance | set `MeshPartDetailLevel = Level00` while rendering, `DistanceBased` afterwards |
+| Light looks flat, shadows soft or missing | `LightingStyle` / `PrioritizeLightingQuality` not set (they cannot be set by script) | set them by hand in the Properties panel |
+| Sky glare or decay does nothing | Atmosphere `Haze` is 0 | raise Haze a little |
+| Someone asks for ReShade or shaders | Roblox's client security blocks ReShade, Ansel and Vulkan layers | not needed for Studio frames; grade in Studio (ColorGradingEffect) or after export |
 | Colours shrill | many competing hues (neon + pastel rainbow), not the saturation number | one colour world per place (a neon world is fine, a neon-pastel mix reads shrill) |
 | Colours doubled or odd | two colour corrections or two atmospheres active (one left by another tool) | keep exactly one colour correction and one Atmosphere |
 
@@ -60,6 +66,9 @@ Look here first when something looks wrong. Each entry: what you see -> why -> w
 | A character that vanished never comes back, or arrives in a new place still looking at the old one | the vanish state or the look/pose/talk state is not reset | reset a character's state when it reappears or changes place |
 | The body jumps round in one frame when a walk ends | the walk was still running when a turn began | end walks before the next turn; switch to big animations on a cut |
 | A character smiles while screaming | talking-mouth faces are friendly | one strong face for shouts and screams, no talking mouth |
+| A 3D face, blinking eyes or a second face behind the drawn one | the 2026 face migration turned the Face/Head ids into a dynamic head | the head check in `characters_and_faces.md` 1 |
+| Brows jump back to neutral on every mouth change | whole-face talking images | layered faces (eyes_brows + mouth), `characters_and_faces.md` 3 |
+| Mouth moves while the voice is silent, or out of step | mouth shapes switched on a timer | key mouths from the word times or the audio, `characters_and_faces.md` 5 |
 
 ## Effects
 | You see | Why | Fix |

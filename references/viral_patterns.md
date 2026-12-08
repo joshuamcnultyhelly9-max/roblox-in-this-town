@@ -74,3 +74,41 @@ is flooded with one-click AI videos). Before a series, look at what went viral i
 - The camera inside a tree, a wall or a person; a shoulder filling the frame; long turns that show parked cars and empty pavement.
 - Default animation loops for everything; characters sliding; extras dancing in the background.
 - Effects that are busy and confusing; more detail is not better (author's test: the biggest lesson of the whole project).
+
+## 8. Case studies: three hits from autumn 2026
+Three Shorts with about 10-12 M views each. Sources: title, channel and stats from the public page, and the three frames YouTube publishes
+per Short (about 25, 50 and 75 % in). That is not a frame-by-frame measurement: shot lengths, voice speed and duration were not measured.
+| Short | Channel | Published | Views | Likes |
+|---|---|---|---|---|
+| "Your LOVE Determines Your Life..." (youtube.com/shorts/mIbhFweIa8s) | playit | 5 Sep 2026 | 11.8 M | 185 k (1.6 %) |
+| "Where You're Found..." (youtube.com/shorts/y8XXLGHaGaM) | Noobified | 9 Nov 2026 | 9.9 M | 246 k (2.5 %) |
+| "Four Seas..." (youtube.com/shorts/Y_o8x4Xe2mw) | Noobified | 28 Nov 2026 | 10.3 M | 274 k (2.7 %) |
+
+**Why they went viral (what they share):**
+1. **A fate system, not a town quirk.** Each premise is a rule that decides a whole life: how much you love decides how long you live;
+   where you are found as a baby decides who you become; which of four seas you come from decides your rank (fishers, a king, a prisoner
+   in chains). The "In this town" opener is not needed: the rule *is* the hook. The viewer at once asks "what would mine be?", which is what
+   makes people comment and rewatch.
+2. **Titles of 2-4 words that end in "..."** and state the system, not the story ("Your LOVE Determines Your Life...", "Where You're
+   Found..."). One word in capitals at most. Hashtags only `#shorts #roblox` (+ `#viral`).
+3. **The rule is visible on every character, sound off.** playit shows each person's number as green bold text floating over the head
+   like a game name tag ("3653 days", "7305 days", "146 328 days"): exact numbers that differ per person and can change on a story beat.
+   Noobified shows the system through the place and the costume of each class (a fisher's uniform, a king's sash, black prison clothes).
+4. **Characters are big in the frame.** In all nine sampled frames the subject fills most of the picture: medium and medium close shots,
+   often from slightly below, sometimes over an object in the foreground (a bush, a shoulder) or as an insert (a hand with a telescope).
+   Only one frame is a full shot of a small figure in a park, and one an aerial of a baby in a basket on the sea. This is tighter than this
+   skill's player-camera default: for fate and lore stories, which follow one person's life, use more medium shots (`camera_and_shots.md` 2).
+5. **One look per channel, held in every video.**
+   - playit: a modern realistic town (park, flat interior) with soft realistic light; blocky avatars with exaggerated drawn meme faces
+     (one eye wide, one brow up) for side characters and a more detailed face for an old man.
+   - Noobified: an "old Roblox" fantasy look: classic blocky R6 bodies, classic smiley faces (dot eyes, simple mouth), strong saturated
+     colour with bloom, and a different colour world per class (warm village, teal sea, cold grey stone prison).
+6. **Readable acting poses.** Hands on the head in disbelief, a finger raised, a hand on a shoulder: one clear pose per sentence that reads
+   at phone size.
+7. **Captions in one of two clear styles.** playit: the full phrase, 1-2 lines, white bold with a dark outline, in the upper third.
+   Noobified: one word at a time, small, white with a dark outline, in the middle of the picture. No highlighted words in the sampled frames.
+8. **Series and speed.** Noobified posted two 10 M hits 19 days apart with the same look and the same kind of premise: a format that
+   works is repeated with new systems, not changed.
+
+**How to use this:** offer "fate system" premises next to "In this town" rules in `story.md`; when the rule is a number or a rank, show it on
+every character as an in-world label; keep a title of 2-4 words ending in "..."; for one-life stories, frame tighter than the player camera.

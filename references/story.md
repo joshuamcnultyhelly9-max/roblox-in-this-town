@@ -14,6 +14,13 @@ Propose, explain why in one line per change, and build only after the user says 
 8. **The big moment**, then **the twist**: an ending that flips the start or reveals what the planted details meant.
 This is a template, not a law: short stories can merge steps. What matters: one rule, one hero, escalation, a payoff.
 
+**Fate systems (a strong variant in autumn 2026, `viral_patterns.md` 8).** The rule decides a whole life, and the viewer can apply it to
+themselves: "Your love determines how long you live", "Where you're found decides who you become", "Your sea decides your rank". The first
+line states the system without "In this town"; the story follows one person through it, usually from birth or a turning point, and the
+twist breaks or reveals the system. When the rule is a number or a rank, give every character a visible value (a number over the head, a
+costume per class) that the story can change on a beat.
+**Title:** 2-4 words naming the system, ending in "..." ("Where You're Found..."); at most one word in capitals.
+
 ## Writing rules
 - One sentence per line in `script.txt`; 3.5-4.7 spoken words per second; estimate length at about 3.7 words/s before recording.
 - Write numbers as words ("eighteen thirty-one"); digits make text-to-speech slow and captions wrong.
