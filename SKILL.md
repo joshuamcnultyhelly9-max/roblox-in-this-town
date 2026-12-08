@@ -43,7 +43,8 @@ Keep these three layers apart, also when you talk to the user:
 2. Build the user's tools in their project folder, small and testable (`references/pipeline.md` describes one proven way and its traps;
    adapt it freely): Studio client, Luau modules, plan resolver,
    stills tool, render loop, assembly, voice, quality report. Run a two-sentence story through the whole chain once, then write `TOOLS.md`.
-   Reuse them for every video.
+   Reuse them for every video. Each video's own files (script, voice, word timings, plan, frames, renders) go in
+   `videos/<slug>/` inside that project folder on the user's computer, never in this skill's repo.
 3. Agree on their style (`references/styles.md`): first the colour look as a picture choice (one sample corner rendered in three looks),
    then at most 2-3 questions about feeling and taste and links to creators they like. Change the sample until they say yes.
    Unchosen areas stay on the defaults.

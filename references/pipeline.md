@@ -6,6 +6,10 @@ testable; check every step with pictures. The code below is only for the spots w
 what is easy to miss are the Studio-specific traps below. Structure, languages and file names are up to you and the user, as long as
 the four ideas of section 0 hold (or you have a better reason).
 
+Per-video files (script, voice, `words.json`, plan, frames, renders) live in `videos/<slug>/` in the user's project folder, on the
+computer that runs Studio. They do not belong in this skill's repo. When you redo a voice or timings, overwrite the files; don't keep
+`*_original` copies (re-run the step from `script.txt` if you need the old version).
+
 ## 0. Architecture (why it is built this way)
 - **Claude plans, scripts execute.** A video has thousands of frames; posing and capturing them must run in a script loop, never one tool
   call per frame from you (that would cost millions of tokens).
