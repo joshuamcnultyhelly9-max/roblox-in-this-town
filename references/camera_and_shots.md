@@ -38,6 +38,9 @@ This is the tested default; other camera styles and their numbers are in `styles
 | In the picture | the main subject plus the place: counter, room, street, and the people who belong there |
 
 - Long lenses (FOV 30-45) and close-ups are an accent for punchlines, shocks and the one key reaction of a scene: about 10-15 % of the time.
+- Dialogue and warm, slice-of-life scenes: Roblox machinima guides use a tighter lens (FOV 20-50) there, and the fate-system hits
+  (`viral_patterns.md` 8) frame one person's life mostly in medium and medium close shots. Keep the wide player camera for travel,
+  places and comedy; go tighter for conversations and one-life stories.
   Drama and horror stories use more of them than comedy and everyday stories.
 - Shoot over something: a customer's shoulder, the counter edge, a door frame. Foreground in the lower third gives depth and the feeling of
   standing inside the place.
@@ -116,6 +119,7 @@ Cut rules:
 - Move the camera, do not zoom (parallax makes the place feel real). FOV zoom only for comic crash zooms.
 - Ease in and out over at least 8 frames. Never linear starts or stops.
 - **Rotation speed:** frames rendered one by one have no motion blur, so a pure pan between about 4 degrees per second and a whip pan strobes.
+  With the optional motion blur of `pipeline.md` 8 (render at 60 fps, blend to 30) mid-speed pans may become usable: test one first.
   Prefer travelling with the subject staying in frame; turn slowly or fast, never in between. Keep turns under 90 degrees per sentence.
 - During a dialogue exchange, hold the camera still and cut between speakers.
 - **Turns between subjects:** stay on the old framing, then swing over at the end of the gap in about 0.27 s (whip) or 0.6 s (turn).

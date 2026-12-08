@@ -47,12 +47,15 @@ So build one sample corner with one character, render the same frame in the thre
 
 ## Body
 - ★ R6, the classic 6-block body: tested.
-- R15 (bendable elbows and knees): possible; needs its own pose table and animations.
+- R15 (bendable elbows and knees): possible; needs its own pose table and animations. The only body that can wear layered clothing and
+  that motion capture targets (`characters_and_faces.md` 1, `animation_and_effects.md` 5).
 
 ## Faces
 - ★ An own drawn set, simple and readable: tested.
 - An exaggerated meme-style set for punchlines: tested. Dose it: in the author's test, shock faces 59 % of the time felt far too traumatic.
-- Other drawing styles (anime eyes, a classic smiley look): possible, same technique.
+- Other drawing styles (anime eyes, a classic smiley look): possible, same technique. A classic smiley look with "old Roblox" bodies is
+  seen in 10 M-view hits (`viral_patterns.md` 8).
+- 3D dynamic-head faces driven by FACS values: possible, untested (`characters_and_faces.md` 6).
 
 ## Camera
 - ★ Player camera: wide lens, above head height, the place and its people in the picture, close-ups as accents: tested, judged clearly
@@ -60,12 +63,17 @@ So build one sample corner with one character, render the same frame in the thre
 - Cinematic drama: more medium close-ups and close-ups (about a third of the shots in drama hits), slow push-ins: seen.
 - Drone documentary: long glides over the town while the narrator explains: seen (Studio-style hits spend 34-73 % of the time in moves of 3 s or longer).
 - First person: the camera at the hero's eyes, hands in the picture: possible.
+- User-operated freecam takes: possible. Studio's freecam (Shift+P; newer versions add roll, FOV and stiffness controls) with low
+  stiffness for smooth moves, the UI hidden, recorded with OBS (hardware encoder, CBR 20 Mbps or more, 60 fps), then cut to the voice.
+  Trade-offs: nothing lands on the exact word, and live recording can drop frames.
 - One person in close-up at eye level, sentence after sentence: tested, and the author found it far too close, the town felt dead.
   Fine for an intimate story on purpose; as the main style of a town story it lost against the player camera.
 
 ## Captions
 - ★ Small bold text in the lower third, 1-3 words, the stressed word highlighted: tested; most recent Studio-style hits.
 - One big word in the middle: seen (soft-render channels). Keep faces out of the middle band.
+- One small word at a time in the middle of the picture, white with a dark outline: seen (Noobified, `viral_patterns.md` 8).
+- The full phrase in 1-2 lines in the upper third, white bold with a dark outline: seen (playit, `viral_patterns.md` 8).
 - A whole line on screen with the spoken word lighting up: possible.
 - None in the file, the user adds them in the app: possible; app captions are less exact.
 
@@ -74,11 +82,13 @@ So build one sample corner with one character, render the same frame in the thre
 - The user's own recording, or an AI voice they have the rights to, aligned to the script: tested.
 - Delivery: lively storyteller (measured in the current hits) or a flat, eerie narrator (where the format started): seen both.
 - Extra voices for dialogue lines: possible; one file per line, aligned the same way.
+- Slightly sped-up voice (about 1.1-1.4x): reportedly common in the niche, not confirmed; `pipeline.md` 7.
 
 ## Graphics
 - ★ Small comic stickers on the words (ZZZ, ???, speed lines, "1 HOUR LATER"): tested and seen.
 - Text inside the world instead (signs, phone screens, a talking object): tested.
 - No graphics, pure film look: possible.
+- A value over every head (a number or rank shown like a game name tag) when the story is a fate system: seen (`viral_patterns.md` 8).
 
 ## Light
 - One mood per place, changed only on a story turn: day, afternoon, golden hour, blue hour, night, warm interior, cold room, danger: tested
@@ -86,11 +96,23 @@ So build one sample corner with one character, render the same frame in the thre
 
 ## Sound
 - ★ Voice only in the file; the user adds music in the app: tested. Every hit has sound, so do not publish it silent.
-- Music or room sound 8-12 dB under the voice plus effects on visible events: seen in the hits. Only sounds the user has the rights to.
+- Music or room sound 8-12 dB under the voice plus effects on visible events: seen in the hits. Only sounds the user has the rights to:
+  YouTube Audio Library is safe for Shorts; Roblox's own audio is never allowed in exported videos (`pipeline.md` 8).
 
 ## Length and format
 - Length follows the story: 56-180 s in the hits, median about 100 s; the tests were 54-74 s.
 - 9:16, 1080 x 1920, 30 fps works for TikTok, YouTube Shorts and Instagram Reels.
+
+## Motion
+- ★ Smooth motion at 30 fps: tested.
+- Stepped motion "on twos/threes": possible. Hold body poses for 2-3 frames while the camera stays smooth (a stylised animation look some
+  Roblox animators use). Free with the frame-by-frame renderer: quantise the character time, not the camera time.
+- Optional motion blur (render at 60, blend to 30): possible, untested (`pipeline.md` 8).
+
+## Render engine
+- ★ Roblox Studio, frame by frame: tested.
+- Blender "soft render" (smooth anti-aliasing, painted faces, low-poly town, one big centre word): seen. The format's originator renders
+  this way. Not covered by this skill's tools.
 
 ## Numbers that move with the style
 The checks in this skill (plan check, composition measure, quality report) use these values. They are the defaults of the tested style;

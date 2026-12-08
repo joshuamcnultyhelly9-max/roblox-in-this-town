@@ -45,22 +45,30 @@ rpc("tools/call", {"name": "execute_luau", "arguments": {"code": "return 1+1", "
 Traps: several Studio windows may be open (always pass `studio_id` of the window whose file name matches); only one process should own the
 StudioMCP connection (a tiny local HTTP bridge lets several scripts share it); a Luau error comes back as text with `isError`.
 A `--` comment before `end` on the same line breaks a whole chunk ("Failed to parse"): put comments at line ends.
+More traps: `screen_capture` leaves out BillboardGuis (in Edit and Play mode), so keep in-world text on SurfaceGuis and draw stickers in
+assembly. `screen_capture` can also record a short playtest video: useful to check motion. `StudioCaptureService` (plugin security only)
+can capture just the 9:16 region with resampling, if a plugin route is ever built.
 
 ## 2. Rendering frames
 ```python
 luau("settings().Rendering.EditQualityLevel = Enum.QualityLevel.Level21")          # "Automatic" lowers detail on its own
+luau("settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Level00")  # finest mesh detail (check that the write sticks)
 cam = luau(f"return frame({first_t})"); capture(cam)                              # warm-up: a swapped texture shows one capture late
 for i in range(i0, i1):                                                            # name frames by global index -> resume, partial re-renders
     if exists(i): continue
     cam = luau(f"return frame({i / fps:.4f})")                                     # "cx,cy,cz,lx,ly,lz"
     img = capture(cam)            # retry up to 5 times; a single capture can fail
-finally: luau("workspace.CurrentCamera.CameraType = Enum.CameraType.Fixed; settings().Rendering.EditQualityLevel = Enum.QualityLevel.Automatic")
+finally: luau("workspace.CurrentCamera.CameraType = Enum.CameraType.Fixed; settings().Rendering.EditQualityLevel = Enum.QualityLevel.Automatic; settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.DistanceBased")
 ```
 - ~0.3-0.9 s per frame (a 60-75 s video at 30 fps ~ 15-35 min). Many characters, neon parts and shadow-casting lamps make it slower:
   give story lights `Shadows = false` unless the shadow matters. Run it as a **background** process; Studio must stay visible
   (covered windows give empty frames). Name frames by global index so a fix re-renders only the frames it touches.
 - The capture is the viewport (e.g. 1067 x 949). Crop 9:16 from the **measured** height (it changes after a restart), then scale to 1080 x 1920.
-  That crop is only ~534 px wide, so frames are slightly soft; a bigger Studio window or a high-resolution device in Studio's device simulator should give sharper frames (not tried yet).
+  That crop is only ~534 px wide, so frames are slightly soft. **Sharper frames (untested in this pipeline):** Studio never renders above
+  the window or the simulated device size, so create a portrait custom device in the Device Simulator (e.g. 1080 x 1920 or larger) with
+  "Actual Resolution", at Windows display scaling 100 % (at 125 % everything comes out 1.25x). Check that `screen_capture` returns that
+  size; if it does not, use the biggest window you can and crop. Downscale with Lanczos. A device can lock Studio in full screen: remove
+  it through the device picker.
 - A camera left `Scriptable` is saved with the place and blocks the user's mouse look in Studio: always set it back to `Fixed`.
 - Before rendering, check: no enabled DepthOfField/Blur anywhere (they blur characters near the camera and disable anti-aliasing).
 
@@ -88,7 +96,7 @@ Character building, accessory checks and face drawing: `characters_and_faces.md`
 
 ## 5. Light preset reset
 ```lua
-local OURS = { MyCC = true, MyBloom = true, MySun = true }         -- the effects your preset owns
+local OURS = { MyCC = true, MyBloom = true, MySun = true, MyGrade = true }   -- the effects your preset owns (a ColorGradingEffect is a PostEffect too)
 for _, root in ipairs({ game.Lighting, workspace.CurrentCamera }) do
   for _, e in ipairs(root:GetDescendants()) do
     if e:IsA("PostEffect") and (not OURS[e.Name] or e:IsA("DepthOfFieldEffect") or e:IsA("BlurEffect")) then e.Enabled = false end
@@ -123,6 +131,9 @@ static station over 3 s; limits from the chosen style, `styles.md`) before loadi
 - The user's own recording (or an AI voice they have rights to): transcribe it and align the recognised words to `script.txt` with a sequence
   matcher (keep the recognised timing, the script's spelling; spread unmatched words over their section).
 - `words.json` = `[{"w": word, "s": start, "e": end}]`. Report words per second and the longest pause.
+- Optional speed-up (the niche often uses a slightly sped-up AI voice, about 1.1-1.4x; reported by tool vendors, not confirmed):
+  `ffmpeg -af atempo=1.15` keeps the pitch; `asetrate=<rate*1.15>,aresample=<rate>` raises it like CapCut with "keep pitch" off.
+  Run the word timing again on the changed file. Only voices the user has the rights to.
 
 ## 8. Assembly
 - Crop and scale frames, draw captions per frame (Pillow is enough; no subtitle library needed), add full-frame effects, pipe raw frames into
@@ -131,6 +142,13 @@ static station over 3 s; limits from the chosen style, `styles.md`) before loadi
 - Loudness: `ffmpeg -i in.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k out.mp4`.
 - Music and sound effects: ask the user. Many creators add music in the app (TikTok/YouTube sound library) or cut sound themselves; then deliver
   the video with the voice only. Never put a copyrighted song into the file; use only sounds the user has rights to.
+- **Optional motion blur (untested):** render at 60 fps and blend pairs down to 30 fps before drawing captions
+  (ffmpeg `tmix=frames=2,fps=30`). It doubles render time; try it on one whip and one mid-speed pan before using it for a video.
+- **Never put Roblox audio into an exported video:** Creator Store sounds and Roblox's licensed music (APM, Monstercat) are licensed for
+  use inside Roblox experiences only; YouTubers have been struck for it. Copyright-safe for Shorts: YouTube Audio Library. TikTok's sound
+  library works only when the music is added in the TikTok app.
+- Delivery: 1080 x 1920 at the render's frame rate (30, or 60 if rendered at 60). YouTube recommends ~8 Mbps for 1080p30 (12 at 60);
+  crf ~16 is above that. Upload to TikTok from a computer or with HD upload switched on.
 - Make a smaller phone copy (e.g. crf 23-26, under ~30 MB) so the user can watch it on their phone right away.
 - Fonts: use a bold font that exists on the user's system or a free font file in their project.
 

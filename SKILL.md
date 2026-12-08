@@ -37,7 +37,9 @@ Keep these three layers apart, also when you talk to the user:
 **Once per user (setup)** - if the user's tools already exist, read their `TOOLS.md` and go straight to the per-video steps:
 1. Check the environment: Roblox Studio with its built-in MCP server connected to Claude (Studio's Assistant settings, "MCP Servers";
    Roblox's guide: create.roblox.com/docs/studio/mcp), a place file saved under a clear name, Python 3.10+, ffmpeg.
-   In that place set `StarterPlayer.AvatarJointUpgrade = Disabled` by hand (code poses need classic joints).
+   In that place set by hand in the Properties window (none of these can be set by script): `StarterPlayer.AvatarJointUpgrade = Disabled`
+   (code poses need classic joints), `Lighting.LightingStyle = Realistic` and `Lighting.PrioritizeLightingQuality = Enabled`.
+   For sharp frames also create a portrait custom device in Studio's Device Simulator (`pipeline.md` 2).
 2. Build the user's tools in their project folder, small and testable (`references/pipeline.md` describes one proven way and its traps;
    adapt it freely): Studio client, Luau modules, plan resolver,
    stills tool, render loop, assembly, voice, quality report. Run a two-sentence story through the whole chain once, then write `TOOLS.md`.
@@ -87,12 +89,12 @@ point and 76 minutes in total, 32 of them rendering.
 ## References
 - `references/styles.md` - the style menu: options per area (world, body, faces, camera, captions, voice, tone, graphics, music) and how to choose
 - `references/directing.md` - staging each sentence so it is funny, exciting, mysterious, eerie or warm, without adding story
-- `references/viral_patterns.md` - what hits do and weak videos do not (story, hook, places, camera, look, cast, faces, captions, sound)
+- `references/viral_patterns.md` - what hits do and weak videos do not (story, hook, places, camera, look, cast, faces, captions, sound), plus case studies of 10 M-view hits
 - `references/story.md` - structure, writing rules, hook check
 - `references/camera_and_shots.md` - shot size per sentence, move or cut, routes, distances, 9:16 framing, keeping the camera out of things
 - `references/world_and_light.md` - finding and loading kits safely, building places, life, mood light, colour
-- `references/characters_and_faces.md` - dressing R6 by code, the cast system, drawing a face set, sharp faces in Studio, dosing
-- `references/animation_and_effects.md` - stepping animations, poses, acting timing, flicker-free effects
+- `references/characters_and_faces.md` - dressing R6 by code, the head check, the cast system, drawing a layered face set, sharp faces in Studio, lip sync, dosing
+- `references/animation_and_effects.md` - stepping animations, poses, acting timing, speech gestures, flicker-free effects, mocap and other motion sources
 - `references/pipeline.md` - what to build and how it fits together, with code for the traps (Studio MCP, rendering, camera, faces, light, voice, assembly, QA)
 - `references/craft.md` - film craft research with sources (cutting, moves, framing math, acting, light)
 - `references/troubleshooting.md` - every known bug and its fix

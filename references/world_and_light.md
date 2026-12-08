@@ -66,7 +66,12 @@
 - A night room in a place file where the outside is day: windows show the global daytime sky. Cover them with dark panes (city lights as a
   few small neon dots), switch off daylight spots, and keep shiny dark objects at low `Reflectance` (~0.04): a black ball at 0.22 mirrored
   the blue sky and read as blue.
-- Use Lighting's realistic style with priority on quality; capture at Studio edit quality level 21.
+- Use Lighting's realistic style with priority on quality (`LightingStyle = Realistic`, `PrioritizeLightingQuality = Enabled`; both can
+  only be set by hand in the Properties panel, so check them on the first still of a place); capture at Studio edit quality level 21.
+- **Sky per mood:** a custom `Sky` per preset (a Creator Store sky, stripped like every kit) instead of the default sky; the sky is in many
+  wide and low shots. Atmosphere `Haze` must be above 0, or `Glare` and `Decay` do nothing. Check the sky on the stills.
+- Colour grading: a `ColorGradingEffect` is a post effect like the others: keep at most one, under Lighting, owned by the preset
+  (`pipeline.md` 5). Grading after export (CapCut, DaVinci Resolve, Premiere) is also fine; grade for a phone screen.
 - **No depth of field and no blur anywhere** (Lighting or camera): it blurs characters near the camera and switches anti-aliasing off.
   If the user wants a soft background, it has to come from post-processing outside Studio.
   When applying a preset, switch off **every** post effect that is not part of the preset (other tools and plugins leave theirs behind),
