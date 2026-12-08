@@ -1,0 +1,5 @@
+# Per-video media (voice, word timings, frames, renders) lives in the user's project folder, not in this skill repo.
+videos/
+*.mp3
+*.wav
+*.mp4
