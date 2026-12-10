@@ -15,7 +15,11 @@ Notes come from stills only (sound was not checked). Use this as the default sty
 - A packed crowd of avatars sits behind the subject, so close-ups still feel busy.
 - Wide shots only to set up a place or land a big moment. Shoot landmarks (clock towers, bridges) from low, looking up.
 - First frame is an extreme close-up of a striking face. No slow establishing opener.
-- New shot every 1.5-3 s, cut on caption phrases. Short push-ins, not long pans.
+
+## Pacing (the user's correction, Dec 2026)
+- No quick cuts. Tell it like an actual story: each beat is a continuous scene (about 4-8 s) where the characters act it out.
+- The camera follows the action with smooth moves (follow, slow push-in, wide-to-close reframes) instead of cutting.
+- Cut only when the story changes place or time.
 
 ## Look
 - Bright, saturated, clean daylight in a simple brick town with sidewalks and crosswalks.
