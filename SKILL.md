@@ -87,6 +87,7 @@ point and 76 minutes in total, 32 of them rendering.
 - After criticism: measure and look first, then change one thing, then show the same moment again. Keep every version; never overwrite an approved one.
 
 ## References
+- `references/house_style.md` - the user's chosen look (default style for new videos)
 - `references/styles.md` - the style menu: options per area (world, body, faces, camera, captions, voice, tone, graphics, music) and how to choose
 - `references/directing.md` - staging each sentence so it is funny, exciting, mysterious, eerie or warm, without adding story
 - `references/viral_patterns.md` - what hits do and weak videos do not (story, hook, places, camera, look, cast, faces, captions, sound), plus case studies of 10 M-view hits
